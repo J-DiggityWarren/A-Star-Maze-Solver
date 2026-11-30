@@ -26,7 +26,6 @@ public class MazeSolver {
     static int ROW, COL;
     static int boxTop, boxBottom, boxLeft, boxRight;   // bounding box of the walls
 
-    // ---------- Image -> grid ----------
 
     /** Returns grid where 1 = open, 0 = wall. */
     static int[][] imageToGrid(BufferedImage img) {
@@ -174,7 +173,6 @@ public class MazeSolver {
                     grid[r][c] = 0;
     }
 
-    // ---------- A* ----------
 
     static int manhattan(int r, int c, int destR, int destC) {
         return Math.abs(r - destR) + Math.abs(c - destC);
@@ -234,7 +232,6 @@ public class MazeSolver {
         return path;
     }
 
-    // ---------- Output ----------
 
     /** Draws the path in red. The line gets thicker on bigger images so it stays visible. */
     static void drawPath(BufferedImage src, List<int[]> path, File out) throws IOException {
@@ -256,7 +253,7 @@ public class MazeSolver {
         ImageIO.write(result, "png", out);
     }
 
-    // ---------- Helper to solve one file ----------
+  
     static void solveFile(File inFile, File outFile, int[] customCoords) throws IOException {
         BufferedImage img = ImageIO.read(inFile);
         if (img == null) {
@@ -323,7 +320,6 @@ public class MazeSolver {
                 inFile.getName(), path.size(), ms, outFile.getPath());
     }
 
-    // ---------- Main ----------
     public static void main(String[] args) throws IOException {
         // No arguments: solve maze.png, maze1.png, maze2.png -> solved.png, solved1.png, solved2.png
         if (args.length == 0) {
