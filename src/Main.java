@@ -76,12 +76,13 @@ public class Main {
         int[][] grid = ImageReader.imageToGrid(img);
 
         if (!MazeStuff.findBox(grid)) {
-            System.out.println(name + "No walls found. Maybe walls are light? try changing THRESHOLD in Globals");
+            System.out.println(name + "No walls found. Might be too light? try changing THRESHOLD in Globals");
             return;
         }
 
         // skinny walls get fattened a bit, helps with blurry edges
         // and keeps the red line away from the walls
+        // show how it works without the if
         int thickness = MazeStuff.wallThickness(grid);
         int rad = 0;
         if (thickness <= 6) {

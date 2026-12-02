@@ -6,11 +6,11 @@ import javax.imageio.ImageIO;
 
 public class Drawer {
 
-    static final int EXPLORED_COLOR = new Color(120, 190, 255).getRGB();  // light blue
-    static final int PATH_COLOR = Color.RED.getRGB();
+    static final int EXPLORED_COLOR = Color.RED.getRGB();  // red
+    static final int PATH_COLOR = Color.GREEN.getRGB();  // green
 
-    // blue for everywhere A* looked, then red path on top
-    // path can be null (no solution) then you just get the blue
+    // red for everywhere A* looked, then green path on top
+    // path can be null (no solution) then you just get the red
     static void drawResult(BufferedImage src, boolean[] explored, List<int[]> path, File out) throws IOException {
         int ROW = Globals.ROW, COL = Globals.COL;
 
@@ -19,11 +19,11 @@ public class Drawer {
             for (int c = 0; c < COL; c++)
                 result.setRGB(c, r, src.getRGB(c, r) & 0xFFFFFF);
 
-        // blue
+        // red (explored)
         for (int i = 0; i < explored.length; i++)
             if (explored[i]) result.setRGB(i % COL, i / COL, EXPLORED_COLOR);
 
-        // red, thicker on big images or you cant see it
+        // green, thicker on big images or you cant see it
         if (path != null) {
             int radius = Math.max(1, Math.min(ROW, COL) / 300);
             for (int[] p : path) {
